@@ -1,7 +1,7 @@
 import type { ComponentType } from 'react';
 import { Link } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
-import { buttonClassNames } from '../components/ui/Button';
+import { ArrowRight } from 'lucide-react';
 import { ChipDrawing, ConstitutionDrawing, ResearcherDrawing } from '../components/students/Drawings';
 import { event } from '../content/event';
 import { pathways } from '../content/pathways';
@@ -122,9 +122,15 @@ export function Students() {
           <div className="mt-7 flex justify-center">
             <Link
               to="/signup"
-              className={`${buttonClassNames('primary')} border-blue-500 px-8 hover:bg-blue-500 focus-visible:outline-brand`}
+              className="group inline-flex items-center gap-3 rounded-md border border-blue-500 bg-blue-700 px-12 py-5 text-xl font-bold text-white transition-colors duration-200 ease-out hover:bg-blue-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
             >
               Apply
+              <ArrowRight
+                aria-hidden="true"
+                size={22}
+                strokeWidth={2.4}
+                className="transition-transform duration-200 group-hover:translate-x-0.5"
+              />
             </Link>
           </div>
           <p className="mt-6 text-white/75">
