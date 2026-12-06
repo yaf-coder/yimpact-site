@@ -57,7 +57,7 @@ export function Home() {
                 </span>
                 <span className="hero-main">Impact Expo</span>
               </h1>
-              <p className="order-2 max-w-[50ch] text-lg leading-[1.55] text-white/80 md:order-none">{event.tagline}</p>
+              <p className="order-2 max-w-[42ch] text-lg md:max-w-[410px] leading-[1.55] text-white/80 md:order-none">{event.tagline}</p>
               <div className="order-3 flex flex-wrap justify-center gap-3 md:order-none md:justify-start">
                 <Link
                   to="/students"
