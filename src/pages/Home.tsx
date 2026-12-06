@@ -1,5 +1,6 @@
 import type { ComponentType } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 import { Layout } from '../components/layout/Layout';
 import { Section } from '../components/ui/Section';
 import { buttonClassNames } from '../components/ui/Button';
@@ -57,13 +58,26 @@ export function Home() {
                 </span>
                 <span className="hero-main">Impact Expo</span>
               </h1>
-              <p className="order-2 max-w-[42ch] text-lg md:max-w-[410px] leading-[1.55] text-white/80 md:order-none">{event.tagline}</p>
-              <div className="order-3 flex flex-wrap justify-center gap-3 md:order-none md:justify-start">
+              {/* The lead: what students get. The tagline follows, quieter. */}
+              <div className="order-2 max-w-[42ch] md:order-none md:max-w-[440px]">
+                <p className="text-xl font-semibold leading-[1.4] text-white md:text-2xl">
+                  Every participant&rsquo;s r&eacute;sum&eacute; goes to recruiters from tech, law, government, finance,
+                  healthcare and more.
+                </p>
+                <p className="mt-3 leading-[1.55] text-white/70">{event.tagline}</p>
+              </div>
+              <div className="order-3 flex flex-wrap items-center justify-center gap-4 md:order-none md:justify-start">
                 <Link
-                  to="/students"
-                  className={`${buttonClassNames('primary')} border-blue-500 hover:bg-blue-500 focus-visible:outline-brand`}
+                  to="/signup"
+                  className={`group inline-flex items-center gap-2.5 rounded-md bg-brand px-9 py-4 text-lg font-bold text-night shadow-[0_0_40px_rgba(227,175,100,0.45)] transition-colors duration-200 ease-out hover:bg-[#ecc285] ${focusRing} focus-visible:outline-brand`}
                 >
-                  For students
+                  Apply now
+                  <ArrowRight
+                    aria-hidden="true"
+                    size={20}
+                    strokeWidth={2.4}
+                    className="transition-transform duration-200 group-hover:translate-x-0.5"
+                  />
                 </Link>
                 <Link
                   to="/sponsors"
