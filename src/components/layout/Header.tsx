@@ -4,6 +4,7 @@ import { asset } from '../../lib/asset';
 
 const navItems = [
   { to: '/sponsors', label: 'Partners' },
+  { to: '/mentors', label: 'Mentors' },
   { to: '/students', label: 'Students' },
   { to: '/team', label: 'Team' },
 ];
