@@ -25,7 +25,7 @@ site looks broken. Turn it on again before real use.
 ## 3. Run the migrations
 
 Open the **SQL Editor**. Run each file in `supabase/migrations/` in number
-order, from `0001` to `0017`.
+order, from `0001` to `0018`.
 
 | File | Content |
 |---|---|
@@ -42,6 +42,7 @@ order, from `0001` to `0017`.
 | `0015_applications.sql` | Student applications, resumes, and the decision history |
 | `0016_mentors.sql` | Mentors, their gated contacts, and five placeholder mentors |
 | `0017_application_contact.sql` | Phone number (required) and project interests (optional) on the application |
+| `0018_bio_optional.sql` | "About you" becomes optional |
 
 ## 4. Make the staff accounts
 

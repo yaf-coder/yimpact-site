@@ -4,7 +4,7 @@ import { Link, Navigate } from 'react-router-dom';
 import { Layout } from '../components/layout/Layout';
 import { PageHeader } from '../components/ui/PageHeader';
 import { Button } from '../components/ui/Button';
-import { Field } from '../components/ui/Field';
+import { Field, RequiredNote } from '../components/ui/Field';
 import { Input } from '../components/ui/Input';
 import { DoneNote, ErrorNote } from '../components/ui/Status';
 import { ApplicationFields, ResumeInput } from '../components/ApplicationFields';
@@ -88,8 +88,8 @@ export function Signup() {
           <p className="text-sm font-medium text-ink-900">This is an application</p>
           <p className="mt-1 max-w-[62ch] text-sm leading-[1.6] text-ink-500">
             Submitting this form creates your account, but it does not approve you. The team reviews
-            every application. Only complete applications are considered, which means every
-            required field below plus your resume. You can follow your status in the portal.
+            every application. Only complete applications are considered, which means every field
+            marked with a red star, including your resume. You can follow your status in the portal.
           </p>
         </div>
 
@@ -101,11 +101,13 @@ export function Signup() {
         ) : (
           <form onSubmit={handleSubmit} className="max-w-[560px] rounded-lg border border-line-strong p-[26px]">
             <div className="grid gap-5">
-              <Field label="Full name">
+              <RequiredNote />
+
+              <Field label="Full name" required>
                 {({ id }) => <Input id={id} name="full_name" autoComplete="name" required />}
               </Field>
 
-              <Field label="Yale email" hint="Use your yale.edu address.">
+              <Field label="Yale email" hint="Use your yale.edu address." required>
                 {({ id, describedBy }) => (
                   <Input
                     id={id}
@@ -122,7 +124,7 @@ export function Signup() {
 
               <ResumeInput required />
 
-              <Field label="Password" hint="Eight characters or more.">
+              <Field label="Password" hint="Eight characters or more." required>
                 {({ id, describedBy }) => (
                   <Input
                     id={id}
@@ -135,7 +137,7 @@ export function Signup() {
                 )}
               </Field>
 
-              <Field label="Confirm password">
+              <Field label="Confirm password" required>
                 {({ id }) => (
                   <Input id={id} name="confirm" type="password" autoComplete="new-password" required />
                 )}

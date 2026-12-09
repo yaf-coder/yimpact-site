@@ -12,7 +12,7 @@ export const resumeMaxBytes = 5 * 1024 * 1024;
 // or two sentences and stops well before that.
 export const projectInterestsMaxLength = 400;
 
-// The same rule as app.application_complete in migration 0017. The database
+// The same rule as app.application_complete in migration 0018. The database
 // is the real gate. This copy tells the student what is missing.
 export function missingFields(profile: ProfileRow): string[] {
   const missing: string[] = [];
@@ -20,7 +20,6 @@ export function missingFields(profile: ProfileRow): string[] {
   if (!profile.school) missing.push('school');
   if (!profile.program?.trim()) missing.push('programme');
   if (!profile.grad_year) missing.push('graduation year');
-  if (!profile.bio?.trim()) missing.push('about you');
   if (!profile.phone?.trim()) missing.push('phone number');
   if (!profile.resume_path) missing.push('resume');
   return missing;
@@ -93,7 +92,7 @@ export function readApplicationFields(form: FormData):
       school: string;
       program: string;
       gradYear: number;
-      bio: string;
+      bio: string | null;
       phone: string;
       projectInterests: string | null;
     } {
@@ -109,7 +108,6 @@ export function readApplicationFields(form: FormData):
   if (!Number.isInteger(year) || year < minGradYear || year > maxGradYear) {
     return { error: `Write a graduation year from ${minGradYear} to ${maxGradYear}.` };
   }
-  if (!bio) return { error: 'Write a few sentences about you.' };
   if (!phone) return { error: 'Write your phone number.' };
   if (!isPhoneNumber(phone)) return { error: 'Write a phone number we can call, such as (203) 555-0123.' };
   if (projectInterests.length > projectInterestsMaxLength) {
@@ -121,7 +119,7 @@ export function readApplicationFields(form: FormData):
     school,
     program,
     gradYear: year,
-    bio,
+    bio: bio || null,
     phone,
     projectInterests: projectInterests || null,
   };

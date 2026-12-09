@@ -28,7 +28,7 @@ export function ApplicationFields({
 
   return (
     <>
-      <Field label="School">
+      <Field label="School" required>
         {({ id }) => (
           <Select id={id} name="school" defaultValue={schoolValue} required>
             <option value="" disabled>
@@ -44,7 +44,7 @@ export function ApplicationFields({
       </Field>
 
       <div className="grid gap-5 sm:grid-cols-2">
-        <Field label="Degree programme or major" hint="Example: B.S. Computer Science, or MBA.">
+        <Field label="Degree programme or major" hint="Example: B.S. Computer Science, or MBA." required>
           {({ id, describedBy }) => (
             <Input
               id={id}
@@ -56,7 +56,7 @@ export function ApplicationFields({
           )}
         </Field>
 
-        <Field label="Graduation year">
+        <Field label="Graduation year" required>
           {({ id }) => (
             <Input
               id={id}
@@ -76,7 +76,7 @@ export function ApplicationFields({
 
       <Field
         label="About you"
-        hint="Two or three sentences. The problem you care about is more useful than a list of courses."
+        hint="Optional. Two or three sentences. The problem you care about is more useful than a list of courses."
       >
         {({ id, describedBy }) => (
           <Textarea
@@ -84,7 +84,6 @@ export function ApplicationFields({
             name="bio"
             rows={5}
             defaultValue={bio ?? ''}
-            required
             aria-describedby={describedBy}
           />
         )}
@@ -106,7 +105,7 @@ export function ApplicationFields({
         )}
       </Field>
 
-      <Field label="Phone number" hint="So the team can reach you about your application.">
+      <Field label="Phone number" hint="So the team can reach you about your application." required>
         {({ id, describedBy }) => (
           <Input
             id={id}
@@ -125,11 +124,12 @@ export function ApplicationFields({
   );
 }
 
-// The file control for the resume. `required` is for the signup form, where a
-// resume is not optional.
+// The file control for the resume. The label always carries the red star,
+// because an application needs a resume. `required` sets the input itself: on
+// in the signup form, off in the portal once a resume is on file.
 export function ResumeInput({ required = false, hint }: { required?: boolean; hint?: string }) {
   return (
-    <Field label="Resume" hint={hint ?? 'A PDF of 5 MB or less.'}>
+    <Field label="Resume" hint={hint ?? 'A PDF of 5 MB or less.'} required>
       {({ id, describedBy }) => (
         <Input
           id={id}

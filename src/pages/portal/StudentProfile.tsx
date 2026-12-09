@@ -4,7 +4,7 @@ import { Layout } from '../../components/layout/Layout';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Section } from '../../components/ui/Section';
 import { Button } from '../../components/ui/Button';
-import { Field } from '../../components/ui/Field';
+import { Field, RequiredNote } from '../../components/ui/Field';
 import { Input } from '../../components/ui/Input';
 import { DoneNote, ErrorNote, StatusBox } from '../../components/ui/Status';
 import { ApplicationFields, ResumeInput } from '../../components/ApplicationFields';
@@ -106,7 +106,9 @@ export function StudentProfile() {
         <Section className="mt-8" heading="School">
 
           <div className="grid max-w-[620px] gap-5">
-            <Field label="Full name">
+            <RequiredNote />
+
+            <Field label="Full name" required>
               {({ id }) => (
                 <Input id={id} name="full_name" defaultValue={profile.full_name} required />
               )}
