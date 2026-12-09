@@ -1,12 +1,12 @@
 import { startTransition, useActionState, useState } from 'react';
-import type { FormEvent, ReactNode } from 'react';
+import type { FormEvent } from 'react';
 import { Layout } from '../../components/layout/Layout';
 import { PageHeader } from '../../components/ui/PageHeader';
 import { Section } from '../../components/ui/Section';
 import { Button } from '../../components/ui/Button';
 import { Field } from '../../components/ui/Field';
 import { Input } from '../../components/ui/Input';
-import { DoneNote, ErrorNote } from '../../components/ui/Status';
+import { DoneNote, ErrorNote, StatusBox } from '../../components/ui/Status';
 import { ApplicationFields, ResumeInput } from '../../components/ApplicationFields';
 import { PortalNav } from '../../components/portal/PortalNav';
 import { useAuth } from '../../auth/useAuth';
@@ -237,26 +237,6 @@ function ApplicationStatus({ profile }: { profile: ProfileRow }) {
         : 'Your application is complete.'}{' '}
       The team will review it and your status will change here. You can still edit it below.
     </StatusBox>
-  );
-}
-
-function StatusBox({
-  title,
-  tone = 'plain',
-  children,
-}: {
-  title: string;
-  tone?: 'plain' | 'done';
-  children: ReactNode;
-}) {
-  // Matches ErrorNote and DoneNote in components/ui/Status.tsx.
-  const rule = tone === 'done' ? 'border-blue-500' : 'border-bar';
-  const label = tone === 'done' ? 'text-blue-700' : 'text-ink-900';
-  return (
-    <div className={`max-w-[620px] border-l-2 py-1 pl-4 ${rule}`} role="status">
-      <p className={`text-sm font-medium ${label}`}>{title}</p>
-      <div className="mt-1 max-w-[62ch] text-sm leading-[1.6] text-ink-500">{children}</div>
-    </div>
   );
 }
 

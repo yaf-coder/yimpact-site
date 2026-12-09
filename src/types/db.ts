@@ -141,3 +141,27 @@ export interface SponsorScheduleRow {
   location: string | null;
   description: string | null;
 }
+
+// The public half of a mentor. Every reader gets this. Refer to migration 0016.
+export interface MentorRow {
+  id: string;
+  name: string;
+  title: string;
+  affiliation: string | null;
+  bio: string;
+  photo_url: string | null;
+  sort_order: number;
+}
+
+// The gated half. Only an approved member (or an admin) gets this row.
+export interface MentorContactRow {
+  email: string | null;
+  phone: string | null;
+  linkedin_url: string | null;
+  booking_url: string | null;
+}
+
+// `contact` is null for a reader who may not see it.
+export interface Mentor extends MentorRow {
+  contact: MentorContactRow | null;
+}

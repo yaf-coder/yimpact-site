@@ -25,7 +25,7 @@ site looks broken. Turn it on again before real use.
 ## 3. Run the migrations
 
 Open the **SQL Editor**. Run each file in `supabase/migrations/` in number
-order, from `0001` to `0015`.
+order, from `0001` to `0016`.
 
 | File | Content |
 |---|---|
@@ -40,6 +40,7 @@ order, from `0001` to `0015`.
 | `0009_seed_demo.sql` | Invented rows and the 7 blog posts |
 | `0010` to `0014` | Fixes to the blog and the partner roster |
 | `0015_applications.sql` | Student applications, resumes, and the decision history |
+| `0016_mentors.sql` | Mentors, their gated contacts, and five placeholder mentors |
 
 ## 4. Make the staff accounts
 
