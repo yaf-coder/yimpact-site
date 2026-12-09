@@ -49,6 +49,8 @@ export function Signup() {
         program: fields.program,
         gradYear: String(fields.gradYear),
         bio: fields.bio,
+        phone: fields.phone,
+        projectInterests: fields.projectInterests,
         resume,
       });
       if (result.error) return fail(result.error);
@@ -86,8 +88,8 @@ export function Signup() {
           <p className="text-sm font-medium text-ink-900">This is an application</p>
           <p className="mt-1 max-w-[62ch] text-sm leading-[1.6] text-ink-500">
             Submitting this form creates your account, but it does not approve you. The team reviews
-            every application. Only complete applications are considered, which means every field
-            below plus your resume. You can follow your status in the portal.
+            every application. Only complete applications are considered, which means every
+            required field below plus your resume. You can follow your status in the portal.
           </p>
         </div>
 

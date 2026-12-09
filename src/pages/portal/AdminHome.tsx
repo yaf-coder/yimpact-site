@@ -237,6 +237,8 @@ function ApplicationItem({
         <div className="mt-4 grid gap-6 border-l-2 border-line pl-4">
           <ApplicationBody
             bio={member.bio}
+            phone={member.phone}
+            projectInterests={member.project_interests}
             linkedin={member.linkedin_url}
             portfolio={member.portfolio_url}
             resumePath={member.resume_path}
@@ -266,6 +268,8 @@ function ApplicationItem({
                     <div className="mt-3">
                       <ApplicationBody
                         bio={decision.bio}
+                        phone={decision.phone}
+                        projectInterests={decision.project_interests}
                         linkedin={decision.linkedin_url}
                         portfolio={decision.portfolio_url}
                         resumePath={decision.resume_path}
@@ -285,12 +289,16 @@ function ApplicationItem({
 
 function ApplicationBody({
   bio,
+  phone,
+  projectInterests,
   linkedin,
   portfolio,
   resumePath,
   onError,
 }: {
   bio: string | null;
+  phone: string | null;
+  projectInterests: string | null;
   linkedin: string | null;
   portfolio: string | null;
   resumePath: string | null;
@@ -306,6 +314,22 @@ function ApplicationBody({
     <div className="grid gap-3">
       <DetailRow label="About">
         {bio ? <span className="whitespace-pre-line">{bio}</span> : <EmptyNote>Not written.</EmptyNote>}
+      </DetailRow>
+      <DetailRow label="Projects">
+        {projectInterests ? (
+          <span className="whitespace-pre-line">{projectInterests}</span>
+        ) : (
+          <EmptyNote>Not given.</EmptyNote>
+        )}
+      </DetailRow>
+      <DetailRow label="Phone">
+        {phone ? (
+          <a href={`tel:${phone.replace(/[^\d+]/g, '')}`} className="text-blue-700 underline">
+            {phone}
+          </a>
+        ) : (
+          <EmptyNote>Not given.</EmptyNote>
+        )}
       </DetailRow>
       <DetailRow label="Resume">
         {resumePath ? (

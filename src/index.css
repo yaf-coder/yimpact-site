@@ -117,15 +117,13 @@ a {
 
   /* The homepage title. The Yale wordmark sits in it, so the type around it
      follows its lead. */
-  /* It sits on the night band: cream, with "Impact Expo" in the globe's
-     gold. */
   .hero-title {
     font-family: var(--font-serif);
-    font-weight: 700;
-    font-size: clamp(3.4rem, 7vw, 5.6rem);
-    line-height: 0.98;
-    letter-spacing: -0.015em;
-    color: var(--color-white);
+    font-weight: 600;
+    font-size: clamp(3rem, 6.4vw, 5.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.01em;
+    color: var(--color-ink-900);
   }
 
   .hero-title > span {
@@ -134,24 +132,15 @@ a {
 
   .hero-title .hero-the {
     font-weight: 500;
-    font-size: 0.62em;
-    margin-bottom: 0.18em;
+    font-size: 0.74em;
   }
 
-  .hero-title .hero-main {
-    color: var(--color-brand);
-    text-shadow: 0 0 42px rgba(227, 175, 100, 0.35);
-  }
-
-  /* The wordmark is Yale blue, which would vanish on the night band, so it
-     is turned cream. */
   .hero-title img {
     display: inline;
     height: 0.92em;
     width: auto;
     vertical-align: baseline;
     margin-left: 0.12em;
-    filter: brightness(0) invert(0.95) sepia(0.12);
   }
 
   /* A ruled card with a soft blue shadow offset below it. */
@@ -228,14 +217,8 @@ a {
    never stop at a hard edge. On wide screens the globe sits right of
    centre and the right edge fades too. */
 .lit-globe canvas {
-  -webkit-mask-image:
-    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent),
-    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
-  mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
 }
 
 @media (min-width: 768px) {

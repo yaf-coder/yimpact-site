@@ -65,6 +65,8 @@ export function StudentProfile() {
         program: fields.program,
         grad_year: fields.gradYear,
         bio: fields.bio,
+        phone: fields.phone,
+        project_interests: fields.projectInterests,
         linkedin_url: String(form.get('linkedin_url') ?? '').trim() || null,
         portfolio_url: String(form.get('portfolio_url') ?? '').trim() || null,
         ...(resumePath ? { resume_path: resumePath } : {}),
@@ -110,11 +112,20 @@ export function StudentProfile() {
               )}
             </Field>
 
+            <div>
+              <p className="text-sm font-medium text-ink-900">Email</p>
+              <p className="mt-1.5 text-sm text-ink-500">
+                {profile.email} <span className="text-ink-400">· the address you applied with</span>
+              </p>
+            </div>
+
             <ApplicationFields
               school={profile.school}
               program={profile.program}
               gradYear={profile.grad_year}
               bio={profile.bio}
+              phone={profile.phone}
+              projectInterests={profile.project_interests}
             />
           </div>
         </Section>

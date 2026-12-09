@@ -8,7 +8,11 @@ export const maxGradYear = minGradYear + 7;
 
 export const resumeMaxBytes = 5 * 1024 * 1024;
 
-// The same rule as app.application_complete in migration 0015. The database
+// The database allows 600 characters (migration 0017). The form asks for one
+// or two sentences and stops well before that.
+export const projectInterestsMaxLength = 400;
+
+// The same rule as app.application_complete in migration 0017. The database
 // is the real gate. This copy tells the student what is missing.
 export function missingFields(profile: ProfileRow): string[] {
   const missing: string[] = [];
@@ -17,6 +21,7 @@ export function missingFields(profile: ProfileRow): string[] {
   if (!profile.program?.trim()) missing.push('programme');
   if (!profile.grad_year) missing.push('graduation year');
   if (!profile.bio?.trim()) missing.push('about you');
+  if (!profile.phone?.trim()) missing.push('phone number');
   if (!profile.resume_path) missing.push('resume');
   return missing;
 }
@@ -71,15 +76,33 @@ export async function openResume(path: string): Promise<{ error: string | null }
   return { error: null };
 }
 
-// Read the four fields from a submitted form. Returns an error message when a
-// value is not good.
+// A phone number has 7 to 15 digits (the international limit), and may carry
+// spaces, dashes, dots, brackets and a leading +.
+export function isPhoneNumber(value: string): boolean {
+  if (!/^\+?[\d\s().-]+$/.test(value)) return false;
+  const digits = value.replace(/\D/g, '').length;
+  return digits >= 7 && digits <= 15;
+}
+
+// Read the application fields from a submitted form. Returns an error message
+// when a value is not good.
 export function readApplicationFields(form: FormData):
   | { error: string }
-  | { error: null; school: string; program: string; gradYear: number; bio: string } {
+  | {
+      error: null;
+      school: string;
+      program: string;
+      gradYear: number;
+      bio: string;
+      phone: string;
+      projectInterests: string | null;
+    } {
   const school = String(form.get('school') ?? '').trim();
   const program = String(form.get('program') ?? '').trim();
   const year = Number(String(form.get('grad_year') ?? '').trim());
   const bio = String(form.get('bio') ?? '').trim();
+  const phone = String(form.get('phone') ?? '').trim();
+  const projectInterests = String(form.get('project_interests') ?? '').trim();
 
   if (!isYaleSchool(school)) return { error: 'Select your school.' };
   if (!program) return { error: 'Write your degree programme or major.' };
@@ -87,6 +110,19 @@ export function readApplicationFields(form: FormData):
     return { error: `Write a graduation year from ${minGradYear} to ${maxGradYear}.` };
   }
   if (!bio) return { error: 'Write a few sentences about you.' };
+  if (!phone) return { error: 'Write your phone number.' };
+  if (!isPhoneNumber(phone)) return { error: 'Write a phone number we can call, such as (203) 555-0123.' };
+  if (projectInterests.length > projectInterestsMaxLength) {
+    return { error: `Keep project interests to ${projectInterestsMaxLength} characters or fewer.` };
+  }
 
-  return { error: null, school, program, gradYear: year, bio };
+  return {
+    error: null,
+    school,
+    program,
+    gradYear: year,
+    bio,
+    phone,
+    projectInterests: projectInterests || null,
+  };
 }

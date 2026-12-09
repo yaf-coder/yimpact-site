@@ -15,6 +15,8 @@ export interface SignUpFields {
   program: string;
   gradYear: string;
   bio: string;
+  phone: string;
+  projectInterests: string | null;
   resume: File;
 }
 

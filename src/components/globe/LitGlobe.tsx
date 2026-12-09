@@ -10,10 +10,6 @@ import { COAST } from './coast';
 // centred and the title is drawn around it, warped onto its parallels, so
 // the page's own heading is hidden visually there (see Home.tsx).
 //
-// With tone="dark" it sits on the night band: a warm halo glows behind it,
-// its shafts of light add to the dark instead of covering it, and the narrow
-// screen title is drawn in cream and gold.
-//
 // Keep WIDE in step with Tailwind's `md` breakpoint, which the hero uses.
 const WIDE = '(min-width: 768px)';
 
@@ -32,8 +28,6 @@ const SAPPHIRE = '81,106,200';
 const CARAMEL = '227,175,100';
 const PAGE = '#f6f3e7';
 const INK = '#0f1939';
-const NIGHT = '#0a1130';
-const GOLD = '#e3af64';
 
 // Panels taken out of the shell. Each is one 20° graticule cell, given as
 // its west longitude and south latitude.
@@ -83,7 +77,7 @@ function hull(input: Pt[]): Pt[] {
   return lo.concat(hi);
 }
 
-export function LitGlobe({ className = '', tone = 'light' }: { className?: string; tone?: 'light' | 'dark' }) {
+export function LitGlobe({ className = '' }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
@@ -93,7 +87,6 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
     const cv: HTMLCanvasElement = canvas;
     const ctx: CanvasRenderingContext2D = context;
 
-    const dark = tone === 'dark';
     const wide = matchMedia(WIDE);
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
     const yale = new Image();
@@ -355,7 +348,6 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
         ctx.save();
         ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.filter = blur;
-        if (dark) ctx.globalCompositeOperation = 'lighter';
         ctx.drawImage(beams, 0, 0);
         ctx.restore();
         return;
@@ -369,7 +361,6 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       ctx.clip('evenodd');
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.filter = blur;
-      if (dark) ctx.globalCompositeOperation = 'lighter';
       ctx.drawImage(beams, 0, 0);
       ctx.restore();
 
@@ -381,30 +372,6 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       ctx.filter = blur;
       ctx.globalAlpha = 0.06;
       ctx.drawImage(beams, 0, 0);
-      ctx.restore();
-    }
-
-    // On the night band: a wide warm glow behind the globe, so it reads as
-    // a lamp in the dark, and a gold bloom just round its rim.
-    function halo() {
-      const g = ctx.createRadialGradient(cx, cy, R * 0.6, cx, cy, R * 2.3);
-      g.addColorStop(0, 'rgba(255,206,110,0.34)');
-      g.addColorStop(0.3, 'rgba(240,180,90,0.16)');
-      g.addColorStop(0.65, 'rgba(200,150,90,0.05)');
-      g.addColorStop(1, 'rgba(200,150,90,0)');
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, W, H);
-    }
-
-    function rimGlow() {
-      ctx.save();
-      ctx.shadowColor = 'rgba(255,200,90,0.85)';
-      ctx.shadowBlur = R * 0.22;
-      ctx.strokeStyle = 'rgba(255,214,130,0.5)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.arc(cx, cy, R, 0, Math.PI * 2);
-      ctx.stroke();
       ctx.restore();
     }
 
@@ -434,7 +401,7 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
 
       // Openings in the far wall look out onto the page behind.
       const back = holePath(false);
-      ctx.fillStyle = dark ? NIGHT : PAGE;
+      ctx.fillStyle = PAGE;
       ctx.fill(back);
       ctx.lineWidth = 1;
       ctx.strokeStyle = `rgba(${OBLIVION},0.35)`;
@@ -489,17 +456,9 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       return w;
     }
 
-    function putText(
-      c: CanvasRenderingContext2D,
-      text: string,
-      lat: number,
-      rf: number,
-      font: string,
-      u: number,
-      color = INK,
-    ) {
+    function putText(c: CanvasRenderingContext2D, text: string, lat: number, rf: number, font: string, u: number) {
       c.font = font;
-      c.fillStyle = color;
+      c.fillStyle = INK;
       c.textAlign = 'center';
       c.textBaseline = 'alphabetic';
       for (const ch of text) {
@@ -566,18 +525,9 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       u = advance(u, gap, LAT_A, rf);
       putImage(c, LAT_A, rf, hYale, u);
 
-      // On the night band line one turns cream, wordmark and all.
-      if (dark) {
-        c.save();
-        c.globalCompositeOperation = 'source-atop';
-        c.fillStyle = PAGE;
-        c.fillRect(0, 0, W, H);
-        c.restore();
-      }
-
       // Line two, on a parallel close below it.
       const line2 = widthOf(c, 'Impact Expo', fBig);
-      putText(c, 'Impact Expo', LAT_B, rf, fBig, advance(0, -line2 / 2, LAT_B, rf), dark ? GOLD : INK);
+      putText(c, 'Impact Expo', LAT_B, rf, fBig, advance(0, -line2 / 2, LAT_B, rf));
       return layer;
     }
 
@@ -596,13 +546,11 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       const dpr = cv.width / W;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      if (dark) halo();
-      castLight(false, dark ? 1.1 : 0.8);
+      castLight(false, 0.8);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      if (dark) rimGlow();
       shell();
       inside(holePath(true));
-      castLight(true, dark ? 1.35 : 1);
+      castLight(true, 1);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.strokeStyle = `rgba(${SAPPHIRE},0.7)`;
       ctx.lineWidth = 1.5;
@@ -615,19 +563,9 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
         const title = buildLayer();
         if (title) {
           ctx.setTransform(1, 0, 0, 1, 0, 0);
-          if (dark) {
-            // A tight night halo, laid down a few times, keeps the cream and
-            // gold letters legible over the pale shell and the dark band.
-            ctx.shadowColor = 'rgba(10,17,48,1)';
-            ctx.shadowBlur = 7 * dpr;
-            for (let i = 0; i < 4; i++) ctx.drawImage(title, 0, 0);
-            ctx.shadowBlur = 30 * dpr;
-            ctx.shadowColor = 'rgba(10,17,48,0.7)';
-          } else {
-            ctx.shadowColor = 'rgba(15,25,57,0.24)';
-            ctx.shadowBlur = 40 * dpr;
-            ctx.shadowOffsetY = 24 * dpr;
-          }
+          ctx.shadowColor = 'rgba(15,25,57,0.24)';
+          ctx.shadowBlur = 40 * dpr;
+          ctx.shadowOffsetY = 24 * dpr;
           ctx.drawImage(title, 0, 0);
           ctx.shadowColor = 'transparent';
           ctx.shadowBlur = 0;
@@ -691,7 +629,7 @@ export function LitGlobe({ className = '', tone = 'light' }: { className?: strin
       observer.disconnect();
       yale.removeEventListener('load', refresh);
     };
-  }, [tone]);
+  }, []);
 
   return (
     <div className={`lit-globe ${className}`}>

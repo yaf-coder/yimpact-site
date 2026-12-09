@@ -1,18 +1,27 @@
 import { Field } from './ui/Field';
 import { Input, Select, Textarea } from './ui/Input';
 import { yaleSchools, isYaleSchool } from '../content/schools';
-import { maxGradYear, minGradYear } from '../lib/application';
+import { maxGradYear, minGradYear, projectInterestsMaxLength } from '../lib/application';
 
 interface ApplicationFieldsProps {
   school?: string | null;
   program?: string | null;
   gradYear?: number | null;
   bio?: string | null;
+  phone?: string | null;
+  projectInterests?: string | null;
 }
 
-// The required application fields. The signup page and the profile page both
-// render this component, so the two forms stay the same.
-export function ApplicationFields({ school, program, gradYear, bio }: ApplicationFieldsProps) {
+// The application fields. The signup page and the profile page both render
+// this component, so the two forms stay the same.
+export function ApplicationFields({
+  school,
+  program,
+  gradYear,
+  bio,
+  phone,
+  projectInterests,
+}: ApplicationFieldsProps) {
   // An old free-text school is not in the list. Show the empty option, and the
   // student must pick a school before the next save.
   const schoolValue = school && isYaleSchool(school) ? school : '';
@@ -75,6 +84,38 @@ export function ApplicationFields({ school, program, gradYear, bio }: Applicatio
             name="bio"
             rows={5}
             defaultValue={bio ?? ''}
+            required
+            aria-describedby={describedBy}
+          />
+        )}
+      </Field>
+
+      <Field
+        label="Projects you're interested in"
+        hint="Optional. One or two sentences on the kinds of projects you'd like to work on."
+      >
+        {({ id, describedBy }) => (
+          <Textarea
+            id={id}
+            name="project_interests"
+            rows={3}
+            maxLength={projectInterestsMaxLength}
+            defaultValue={projectInterests ?? ''}
+            aria-describedby={describedBy}
+          />
+        )}
+      </Field>
+
+      <Field label="Phone number" hint="So the team can reach you about your application.">
+        {({ id, describedBy }) => (
+          <Input
+            id={id}
+            name="phone"
+            type="tel"
+            autoComplete="tel"
+            inputMode="tel"
+            placeholder="(203) 555-0123"
+            defaultValue={phone ?? ''}
             required
             aria-describedby={describedBy}
           />
