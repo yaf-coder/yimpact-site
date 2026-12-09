@@ -33,6 +33,16 @@
   --color-blue-100: #d6dcf1;
   --color-blue-50: #eceef6;
 
+  /* Night: a saturated navy, almost black. The dark bands sit on it. */
+  --color-night: #0a1130;
+  --color-night-700: #141d45;
+
+  /* Steel: the header bar, a cool blue-grey between the cream and the night. */
+  --color-steel: #c9d1de;
+
+  /* The red end of the blue-to-red rule. */
+  --color-crimson: #b8323f;
+
   --font-sans: 'Atkinson Hyperlegible', 'Helvetica Neue', Arial, sans-serif;
   --font-serif: 'EB Garamond', Georgia, serif;
   /* Buttons have their own face, so they can differ from the text. */
@@ -107,13 +117,15 @@ a {
 
   /* The homepage title. The Yale wordmark sits in it, so the type around it
      follows its lead. */
+  /* It sits on the night band: cream, with "Impact Expo" in the globe's
+     gold. */
   .hero-title {
     font-family: var(--font-serif);
-    font-weight: 600;
-    font-size: clamp(3rem, 6.4vw, 5.25rem);
-    line-height: 1.02;
-    letter-spacing: -0.01em;
-    color: var(--color-ink-900);
+    font-weight: 700;
+    font-size: clamp(3.4rem, 7vw, 5.6rem);
+    line-height: 0.98;
+    letter-spacing: -0.015em;
+    color: var(--color-white);
   }
 
   .hero-title > span {
@@ -122,24 +134,108 @@ a {
 
   .hero-title .hero-the {
     font-weight: 500;
-    font-size: 0.74em;
+    font-size: 0.62em;
+    margin-bottom: 0.18em;
   }
 
+  .hero-title .hero-main {
+    color: var(--color-brand);
+    text-shadow: 0 0 42px rgba(227, 175, 100, 0.35);
+  }
+
+  /* The wordmark is Yale blue, which would vanish on the night band, so it
+     is turned cream. */
   .hero-title img {
     display: inline;
     height: 0.92em;
     width: auto;
     vertical-align: baseline;
     margin-left: 0.12em;
+    filter: brightness(0) invert(0.95) sepia(0.12);
   }
+
+  /* A ruled card with a soft blue shadow offset below it. */
+  .card-lift {
+    background-color: #fffdf6;
+    border: 1px solid var(--color-line);
+    border-radius: 6px;
+    box-shadow: 7px 9px 0 rgba(81, 106, 200, 0.22);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .card-lift-hover:hover {
+    transform: translate(-2px, -3px);
+    box-shadow: 10px 13px 0 rgba(81, 106, 200, 0.3);
+  }
+
+  /* The rule under a page heading: Blue Oblivion running into red. */
+  .rule-blue-red {
+    height: 4px;
+    border: 0;
+    background: linear-gradient(to right, var(--color-blue-700), var(--color-blue-500) 45%, var(--color-crimson));
+  }
+}
+
+/* A cream band with pools of pale blue blurred into its edges. */
+.soft-blue {
+  background-color: var(--color-white);
+  background-image:
+    radial-gradient(ellipse 55% 45% at 0% 10%, rgba(81, 106, 200, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 100% 90%, rgba(81, 106, 200, 0.2), transparent 70%),
+    radial-gradient(ellipse 40% 35% at 85% 0%, rgba(214, 220, 241, 0.7), transparent 70%);
+}
+
+/* The moving banner: one track of items, doubled, slid left by half its
+   width so the loop never shows a seam. It holds still on hover and for
+   readers who ask for reduced motion. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* The track dialog. */
+.track-dialog::backdrop {
+  background: rgba(10, 17, 48, 0.55);
+  backdrop-filter: blur(3px);
 }
 
 /* The lit globe's stage fades at the top and foot so its shafts of light
    never stop at a hard edge. On wide screens the globe sits right of
    centre and the right edge fades too. */
 .lit-globe canvas {
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent),
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
 }
 
 @media (min-width: 768px) {
@@ -206,6 +302,29 @@ a {
 
 .faq details[open] summary::after {
   transform: rotate(45deg);
+}
+
+/* Answers slide open where the browser can animate to an auto height, and
+   simply appear where it cannot. */
+.faq {
+  interpolate-size: allow-keywords;
+}
+
+.faq details::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition:
+    block-size 0.3s ease,
+    content-visibility 0.3s allow-discrete;
+}
+
+.faq details[open]::details-content {
+  block-size: auto;
+}
+
+/* On the night band the marker is pale. */
+.faq-dark summary::after {
+  color: var(--color-brand);
 }
 
 @media (prefers-reduced-motion: reduce) {
