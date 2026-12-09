@@ -2,10 +2,10 @@ import { NavLink } from 'react-router-dom';
 import { useAuth } from '../../auth/useAuth';
 import { asset } from '../../lib/asset';
 
-// Partners and Team step out of the bar on phones so Apply and Log in fit;
-// the home page links to both.
-const navItems: { to: string; label: string; pill?: 'gold' | 'night'; wideOnly?: boolean }[] = [
-  { to: '/sponsors', label: 'Partners', wideOnly: true },
+
+const navItems = [
+  { to: '/sponsors', label: 'Partners' },
+  { to: '/mentors', label: 'Mentors' },
   { to: '/students', label: 'Students' },
   { to: '/team', label: 'Team', wideOnly: true },
 ];

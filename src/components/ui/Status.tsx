@@ -49,3 +49,24 @@ export function DoneNote({
 export function EmptyNote({ children }: { children: ReactNode }) {
   return <p className="text-ink-500">{children}</p>;
 }
+
+// A titled note at the top of a portal page: the application status, or what
+// the reader can see. It matches ErrorNote and DoneNote.
+export function StatusBox({
+  title,
+  tone = 'plain',
+  children,
+}: {
+  title: string;
+  tone?: 'plain' | 'done';
+  children: ReactNode;
+}) {
+  const rule = tone === 'done' ? 'border-blue-500' : 'border-bar';
+  const label = tone === 'done' ? 'text-blue-700' : 'text-ink-900';
+  return (
+    <div className={`max-w-[620px] border-l-2 py-1 pl-4 ${rule}`} role="status">
+      <p className={`text-sm font-medium ${label}`}>{title}</p>
+      <div className="mt-1 max-w-[62ch] text-sm leading-[1.6] text-ink-500">{children}</div>
+    </div>
+  );
+}

@@ -6,6 +6,7 @@ import { RequireRole } from './auth/RequireRole';
 import { Home } from './pages/Home';
 import { Sponsors } from './pages/Sponsors';
 import { SponsorDetail } from './pages/SponsorDetail';
+import { Mentors } from './pages/Mentors';
 import { Resources } from './pages/Resources';
 import { Students } from './pages/Students';
 import { Alumni } from './pages/Alumni';
@@ -18,6 +19,7 @@ import { Signup } from './pages/Signup';
 import { NotFound } from './pages/NotFound';
 import { PortalIndex } from './pages/portal/PortalIndex';
 import { StudentProfile } from './pages/portal/StudentProfile';
+import { PortalMentors } from './pages/portal/PortalMentors';
 import { Messages } from './pages/portal/Messages';
 import { SponsorPortal } from './pages/portal/SponsorPortal';
 import { AdminHome } from './pages/portal/AdminHome';
@@ -36,6 +38,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/sponsors" element={<Sponsors />} />
           <Route path="/sponsors/:sponsorId" element={<SponsorDetail />} />
+          <Route path="/mentors" element={<Mentors />} />
           <Route path="/resources" element={<Resources />} />
           <Route path="/students" element={<Students />} />
           <Route path="/alumni" element={<Alumni />} />
@@ -51,6 +54,10 @@ export function App() {
 
             <Route element={<RequireRole roles={['student']} />}>
               <Route path="/portal/profile" element={<StudentProfile />} />
+            </Route>
+
+            <Route element={<RequireRole roles={['student', 'admin']} />}>
+              <Route path="/portal/mentors" element={<PortalMentors />} />
             </Route>
 
             <Route element={<RequireRole roles={['student', 'sponsor']} />}>
