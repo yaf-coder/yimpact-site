@@ -111,6 +111,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
             program: fields.program,
             grad_year: fields.gradYear,
             bio: fields.bio,
+            phone: fields.phone,
+            project_interests: fields.projectInterests,
           },
         },
       });

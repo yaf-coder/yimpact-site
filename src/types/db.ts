@@ -14,6 +14,8 @@ export interface ProfileRow {
   program: string | null;
   grad_year: number | null;
   bio: string | null;
+  phone: string | null;
+  project_interests: string | null;
   linkedin_url: string | null;
   portfolio_url: string | null;
   org_slug: string | null;
@@ -23,14 +25,16 @@ export interface ProfileRow {
   created_at: string;
 }
 
-// The fields a student can change. The column grants in migrations 0001 and
-// 0015 allow these and no others.
+// The fields a student can change. The column grants in migrations 0001,
+// 0015 and 0017 allow these and no others.
 export interface ProfileEdit {
   full_name: string;
   school: string | null;
   program: string | null;
   grad_year: number | null;
   bio: string | null;
+  phone: string | null;
+  project_interests: string | null;
   linkedin_url: string | null;
   portfolio_url: string | null;
   resume_path?: string;
@@ -50,6 +54,8 @@ export interface ApplicationDecisionRow {
   program: string | null;
   grad_year: number | null;
   bio: string | null;
+  phone: string | null;
+  project_interests: string | null;
   linkedin_url: string | null;
   portfolio_url: string | null;
   resume_path: string | null;
